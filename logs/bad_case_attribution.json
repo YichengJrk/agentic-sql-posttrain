@@ -1,0 +1,22 @@
+{
+  "103": {"category": "幻觉", "reason": "car_names 表根本没有 Year 列（年份在 cars_data），模型凭空假设并漏连 cars_data。"},
+  "1020": {"category": "语法别名错", "reason": "表名、列名、JOIN 思路都对，但 singer 和 song 都起别名 s，SQLite 无法区分 s.Singer_ID。"},
+  "214": {"category": "JOIN错", "secondary": "值不匹配", "reason": "flights.Airline 存的是 airlines.uid，模型当成航司名直接比较 'Jetblue'，漏连 airlines 表，结果为 0。"},
+  "104": {"category": "幻觉", "secondary": "语法别名错", "reason": "model_list 没有 MakeId 列，c.Year 也不存在，SELECT 里还用了未定义的别名 m；和 #1 是同一类错误。"},
+  "501": {"category": "JOIN错", "secondary": "过度JOIN", "reason": "只需 battle 一张表，模型额外连了 ship 和 death，把没有沉船/死亡记录的战役全部过滤掉了。"},
+  "828": {"category": "语义理解错", "reason": "只要 Record_Company 一列，模型多输出了 Orchestra 和 Year_of_Founded，还加了多余的 WHERE；排序方向是对的。"},
+  "470": {"category": "题目噪声", "reason": "标准答案按 first_name 分组，把同名的不同球员合并（1580 行）；模型按 player_id 分组（2775 行）反而更合理，题目本身有歧义。"},
+  "747": {"category": "幻觉", "secondary": "语义理解错", "reason": "Language 是 countrylanguage 的列，模型对 country 表直接用；而且题意是 English 和 French 都说，需要 INTERSECT/两次连接，模型用了 IN。"},
+  "344": {"category": "幻觉", "secondary": "过度JOIN", "reason": "Documents 没有 Template_Type_Code 列，正确连接应是 Templates.Template_ID = Documents.Template_ID；还多连了无关的 Paragraphs。"},
+  "996": {"category": "JOIN错", "reason": "Breeds 和 Sizes 之间没有外键，模型用 breed_code = size_code 连接，永远为空；答案只需查 dogs 表。"},
+  "373": {"category": "幻觉", "secondary": "JOIN错", "reason": "写出不存在的列 D.P，而且没有连 Paragraphs 表就想统计段落数。"},
+  "777": {"category": "输出截断", "secondary": "幻觉", "reason": "模型陷入罗列语言名称的复读，直到 max_new_tokens=256 截断，SQL 不完整；查询的表（city）本身也选错。"},
+  "270": {"category": "语义理解错", "secondary": "过度JOIN", "reason": "把‘产品数最多’理解成‘雇员数最多’，多连了 hiring 和 employee；输出的是 Name 而不是 Manager_name，没用 Number_products。"},
+  "714": {"category": "幻觉", "reason": "LifeExpectancy 属于 country 表，模型在 city 表上查，并且猜了国家代码 'BR'。"},
+  "80": {"category": "聚合分组错", "reason": "题目要‘每个学生的宠物数’，模型没有 COUNT，反而输出学生全部列，还用了 LEFT JOIN 导致 34 行。"},
+  "718": {"category": "JOIN错", "secondary": "过度JOIN", "reason": "只查 country 就行，多连 countrylanguage 让每个国家按语言数重复计数，平均值偏到 48.4（正确 50.3）。"},
+  "686": {"category": "语义理解错", "secondary": "语法别名错", "reason": "‘不同国籍的数量’应数 Nationality，模型数了 People_ID；JOIN 条件也写成 p.People_ID = p.People_ID（自己连自己），恒真。"},
+  "223": {"category": "幻觉", "secondary": "题目噪声", "reason": "凭空写出不存在的表 cities；另外该库 flights 表为空，标准答案结果为空，即使写对也没有区分度。"},
+  "6": {"category": "语法别名错", "secondary": "过度JOIN", "reason": "子查询给 singer 起了别名 s2 却写 singer.Age，引用失败；另外应输出 Song_Name 而不是 Name，还多连了 concert 相关表。"},
+  "677": {"category": "幻觉", "reason": "Nationality 在 people 表，模型写成 p.Nationality（p 是 poker_player）；和 #563 的列放错表是同一类。"}
+}

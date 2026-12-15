@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen3.5-0.8B",
+  "n": 100,
+  "dtype": "float16",
+  "batch_size": 8,
+  "format_ok_rate": 1.0,
+  "exec_ok_rate": 0.68,
+  "execution_accuracy": 0.36,
+  "gen_seconds": 86.3
+}
