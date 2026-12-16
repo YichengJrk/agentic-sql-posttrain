@@ -161,7 +161,7 @@ def main():
     ids = load_ids(dev)[: args.n]
     items = [(i, dev[i]) for i in ids]
 
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
     dtype = getattr(torch, args.dtype)
     print(f"[1] Loading {args.model} on {device} ({args.dtype})...")
     tokenizer = AutoTokenizer.from_pretrained(args.model, padding_side="left")
