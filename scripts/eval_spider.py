@@ -61,10 +61,14 @@ def load_ids(dev):
     return ids
 
 
+def build_user_message(schema, question):
+    return f"数据库 schema:\n{schema}\n\n问题: {question}"
+
+
 def build_prompt(tokenizer, schema, question):
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"数据库 schema:\n{schema}\n\n问题: {question}"},
+        {"role": "user", "content": build_user_message(schema, question)},
     ]
     return tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True, enable_thinking=False

@@ -1,0 +1,18 @@
+{
+  "train_total": 7000,
+  "dropped_dev_question_dup": 6,
+  "dropped_gold_error": 3,
+  "gold_empty_result_kept": 254,
+  "seed": 42,
+  "per_db_cap": 8,
+  "requested": 1000,
+  "final_samples": 992,
+  "dropped_too_long": 8,
+  "num_dbs": 139,
+  "max_per_db": 8,
+  "dev_db_overlap": 0,
+  "token_len": {
+    "mean": 454.9,
+    "max": 1811
+  }
+}

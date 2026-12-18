@@ -1,0 +1,10 @@
+{
+  "spider_sft_1000": {
+    "file_name": "spider_sft_1000.json",
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "system": "system"
+    }
+  }
+}
