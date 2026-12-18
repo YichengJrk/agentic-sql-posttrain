@@ -38,6 +38,27 @@ cd "$LF_DIR"
 pip install -c "$SCRIPT_DIR/constraints.txt" -e ".[metrics]"
 pip install -c "$SCRIPT_DIR/constraints.txt" wandb huggingface_hub modelscope
 
+# Upgrading the image's torch can leave a stale, METADATA-less dist-info behind; then
+# importlib.metadata.version("torch") is None and `import transformers` crashes. Move it aside.
+STALE_DIR="$WORK_DIR/stale_dist_info"
+STALE_DIR="$STALE_DIR" python - <<'EOF'
+import collections, os, re, shutil, sysconfig
+sp = sysconfig.get_paths()["purelib"]
+stale = os.environ["STALE_DIR"]
+groups = collections.defaultdict(list)
+for n in os.listdir(sp):
+    if n.endswith(".dist-info"):
+        groups[re.split(r"-\d", n)[0].lower().replace("_", "-")].append(n)
+for name, dirs in sorted(groups.items()):
+    if len(dirs) < 2:
+        continue
+    for d in dirs:
+        if not os.path.exists(os.path.join(sp, d, "METADATA")):
+            os.makedirs(stale, exist_ok=True)
+            shutil.move(os.path.join(sp, d), os.path.join(stale, d))
+            print(f"moved stale dist-info {d} -> {stale}")
+EOF
+
 {
   echo "# LLaMA-Factory commit: $(git -C "$LF_DIR" rev-parse HEAD)"
   pip freeze
@@ -45,9 +66,18 @@ pip install -c "$SCRIPT_DIR/constraints.txt" wandb huggingface_hub modelscope
 
 pip check
 REQUIRE_CUDA="$REQUIRE_CUDA" python - <<'EOF'
+import importlib.metadata as md
 import os
 import torch, transformers
+from transformers import AutoConfig
 print("torch", torch.__version__, "| transformers", transformers.__version__)
+assert md.version("torch"), "torch metadata is broken (stale dist-info?)"
+# jinja2 >= 3.1.6 is required to render chat templates.
+import jinja2
+assert tuple(int(x) for x in jinja2.__version__.split(".")[:3]) >= (3, 1, 6), f"jinja2 too old: {jinja2.__version__}"
+# Qwen3.5 needs transformers >= 5; fails fast if the install drifted to 4.x.
+from transformers.models.auto.configuration_auto import CONFIG_MAPPING
+assert "qwen3_5" in CONFIG_MAPPING, "this transformers does not know qwen3_5"
 if os.environ["REQUIRE_CUDA"] == "1":
     assert torch.cuda.is_available(), "CUDA is not available (set REQUIRE_CUDA=0 on a GPU-less instance)"
 EOF
