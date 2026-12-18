@@ -20,9 +20,9 @@ EOF
 
 # AutoDL's academic proxy (/etc/network_turbo) is discontinued, so clone directly.
 # If GitHub is unreachable, set GITHUB_MIRROR to a URL prefix, e.g. GITHUB_MIRROR=https://<mirror>/
-# LF_COMMIT pins LLaMA-Factory to an exact commit (see logs/cloud_env_freeze.txt header).
+# LF_COMMIT pins LLaMA-Factory to the commit this environment was verified with; set empty to use latest.
 GITHUB_MIRROR="${GITHUB_MIRROR:-}"
-LF_COMMIT="${LF_COMMIT:-}"
+LF_COMMIT="${LF_COMMIT-6f0ec85c4aca070985c00aaf9f4984f6d84bc759}"
 REQUIRE_CUDA="${REQUIRE_CUDA:-1}"
 
 if [ ! -d "$LF_DIR" ]; then
